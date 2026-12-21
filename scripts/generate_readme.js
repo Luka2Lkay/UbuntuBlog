@@ -71,21 +71,35 @@ const generateTree = (directory, prefix = "") => {
     });
 
   return entries
-    .map((entry, index) => {
-      const isLast = index === entries.length - 1;
+    .filter((entry) => entry.isDirectory())
+    .map((entry, index, directories) => {
+      const isLast = index === directories.length - 1;
       const connector = isLast ? "└──" : "├──";
-      const nextPrefix = prefix + (isLast ? "   " : "|   ");
+      const nextPrefix = prefix + (isLast ? "    " : "│   ");
 
-      if (entry.isDirectory()) {
-        return (
-          `${prefix}${connector}${entry.name}/\n` +
-          generateTree(path.join(directory, entry.name), nextPrefix)
-        );
-      }
-
-      return `${prefix}${connector}${entry.name}\n`;
+      return (
+        `${prefix}${connector}${entry.name}/\n` +
+        generateTree(path.join(directory, entry.name), nextPrefix)
+      );
     })
     .join("");
+
+  // return entries
+  //   .map((entry, index) => {
+  //     const isLast = index === entries.length - 1;
+  //     const connector = isLast ? "└──" : "├──";
+  //     const nextPrefix = prefix + (isLast ? "   " : "|   ");
+
+  //     if (entry.isDirectory()) {
+  //       return (
+  //         `${prefix}${connector}${entry.name}/\n` +
+  //         generateTree(path.join(directory, entry.name), nextPrefix)
+  //       );
+  //     }
+
+  //     return `${prefix}${connector}${entry.name}\n`;
+  //   })
+  //   .join("");
 };
 
 const version = frontend.version || backend.version || "0.0.0";

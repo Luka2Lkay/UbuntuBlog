@@ -76,140 +76,54 @@ Each client website fetches only its own content using the API.
 
 ```text
 ├──backend/
-|   ├──src/
-|   |   ├──config/
-|   |   |   ├──cloudinary_config.js
-|   |   |   └──db_config.js
-|   |   ├──controllers/
-|   |   |   ├──post_controller.js
-|   |   |   ├──site_controller.js
-|   |   |   ├──upload_controller.js
-|   |   |   └──webhook_controller.js
-|   |   ├──helpers/
-|   |   |   ├──cloudinary.js
-|   |   |   ├──helper_functions.js
-|   |   |   ├──message_helpers.js
-|   |   |   └──multer.js
-|   |   ├──middleware/
-|   |   |   ├──parse_post_formdata.js
-|   |   |   └──validation.js
-|   |   ├──models/
-|   |   |   ├──post_model.js
-|   |   |   ├──site_member_model.js
-|   |   |   ├──site_model.js
-|   |   |   └──user_model.js
-|   |   ├──routes/
-|   |   |   ├──post_routes.js
-|   |   |   ├──site_routes.js
-|   |   |   └──upload_routes.js
-|   |   └──scripts/
-|   |      └──migrate_site_memberships.js
-|   ├──.env.example
-|   ├──.gitignore
-|   ├──eslint.config.mjs
-|   ├──package-lock.json
-|   ├──package.json
-|   ├──server.js
-|   └──vercel.json
+│   └──src/
+│       ├──config/
+│       ├──controllers/
+│       ├──helpers/
+│       ├──middleware/
+│       ├──models/
+│       ├──routes/
+│       └──scripts/
 ├──frontend/
-|   ├──public/
-|   |   └──UbuntuBlog.png
-|   ├──src/
-|   |   ├──components/
-|   |   |   ├──confirmation_modal/
-|   |   |   |   └──ConfirmationModal.tsx
-|   |   |   ├──header/
-|   |   |   |   └──Header.tsx
-|   |   |   ├──post_card/
-|   |   |   |   └──PostCard.tsx
-|   |   |   ├──postform/
-|   |   |   |   └──PostForm.tsx
-|   |   |   ├──sidebar/
-|   |   |   |   └──Sidebar.tsx
-|   |   |   ├──site_card/
-|   |   |   |   └──SiteCard.tsx
-|   |   |   ├──siteform/
-|   |   |   |   └──SiteForm.tsx
-|   |   |   ├──statistics_card/
-|   |   |   |   └──StatisticsCard.tsx
-|   |   |   └──tiptap/
-|   |   |      └──Tiptap.tsx
-|   |   ├──helpers/
-|   |   |   └──messages_helper.ts
-|   |   ├──hooks/
-|   |   |   └──redux_hooks.ts
-|   |   ├──interfaces/
-|   |   |   ├──Post.ts
-|   |   |   └──Site.ts
-|   |   ├──lib/
-|   |   |   └──constants.ts
-|   |   ├──pages/
-|   |   |   ├──create_post/
-|   |   |   |   └──CreatePost.tsx
-|   |   |   ├──create_site/
-|   |   |   |   └──CreateSite.tsx
-|   |   |   ├──dashboard/
-|   |   |   |   └──Dashboard.tsx
-|   |   |   ├──edit_post/
-|   |   |   |   └──EditPost.tsx
-|   |   |   ├──edit_site/
-|   |   |   |   └──EditSite.tsx
-|   |   |   ├──home/
-|   |   |   |   └──Home.tsx
-|   |   |   ├──layout/
-|   |   |   |   └──Layout.tsx
-|   |   |   ├──post_details/
-|   |   |   |   └──PostDetails.tsx
-|   |   |   ├──posts/
-|   |   |   |   └──Posts.tsx
-|   |   |   ├──signin/
-|   |   |   |   └──SigninPage.tsx
-|   |   |   ├──signup/
-|   |   |   |   └──SignupPage.tsx
-|   |   |   └──site_details/
-|   |   |      └──SiteDetails.tsx
-|   |   ├──services/
-|   |   |   ├──api.ts
-|   |   |   ├──image_upload_service.ts
-|   |   |   └──user_info_service.ts
-|   |   ├──state/
-|   |   |   ├──context/
-|   |   |   |   ├──post/
-|   |   |   |   |   ├──PostContext.tsx
-|   |   |   |   |   ├──PostProvider.tsx
-|   |   |   |   |   └──usePostContext.tsx
-|   |   |   |   └──site/
-|   |   |   |      ├──SiteContext.tsx
-|   |   |   |      ├──SiteProvider.tsx
-|   |   |   |      └──useSiteContext.tsx
-|   |   |   └──redux/
-|   |   |      ├──reducers/
-|   |   |      |   ├──post_slice.ts
-|   |   |      |   └──site_slice.ts
-|   |   |      ├──thunks/
-|   |   |      |   ├──post_thunk.ts
-|   |   |      |   └──site_thunk.ts
-|   |   |      └──store.ts
-|   |   ├──App.css
-|   |   ├──App.tsx
-|   |   ├──index.css
-|   |   └──main.tsx
-|   ├──.env.example
-|   ├──.gitignore
-|   ├──eslint.config.js
-|   ├──index.html
-|   ├──package-lock.json
-|   ├──package.json
-|   ├──tsconfig.app.json
-|   ├──tsconfig.json
-|   ├──tsconfig.node.json
-|   └──vite.config.ts
-├──scripts/
-|   ├──data/
-|   |   └──technologies.json
-|   └──generate_readme.js
-├──README.md
-└──README.template.md
+│   ├──public/
+│   └──src/
+│       ├──components/
+│       │   ├──confirmation_modal/
+│       │   ├──header/
+│       │   ├──post_card/
+│       │   ├──postform/
+│       │   ├──sidebar/
+│       │   ├──site_card/
+│       │   ├──siteform/
+│       │   ├──statistics_card/
+│       │   └──tiptap/
+│       ├──helpers/
+│       ├──hooks/
+│       ├──interfaces/
+│       ├──lib/
+│       ├──pages/
+│       │   ├──create_post/
+│       │   ├──create_site/
+│       │   ├──dashboard/
+│       │   ├──edit_post/
+│       │   ├──edit_site/
+│       │   ├──home/
+│       │   ├──layout/
+│       │   ├──post_details/
+│       │   ├──posts/
+│       │   ├──signin/
+│       │   ├──signup/
+│       │   └──site_details/
+│       ├──services/
+│       └──state/
+│           ├──context/
+│           │   ├──post/
+│           │   └──site/
+│           └──redux/
+│               ├──reducers/
+│               └──thunks/
+└──scripts/
+    └──data/
 
 ```
 
