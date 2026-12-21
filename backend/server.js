@@ -61,7 +61,11 @@ app.get("/api/user", async (req, res) => {
 });
 
 app.get("/", (req, res) => {
-  res.status(200).json({ message: "UbuntuBlog's Server is running!" });
+  res.status(200).json({
+    status: "OK",
+    service: "UbuntuBlog API",
+    timestamp: new Date().toISOString(),
+  });
 });
 
 app.get("/health", (req, res) => {
