@@ -90,11 +90,11 @@ Each client website fetches only its own content using the API.
 │       ├──components/
 │       │   ├──confirmation_modal/
 │       │   ├──header/
-│       │   ├──postform/
 │       │   ├──post_card/
+│       │   ├──postform/
 │       │   ├──sidebar/
-│       │   ├──siteform/
 │       │   ├──site_card/
+│       │   ├──siteform/
 │       │   ├──statistics_card/
 │       │   └──tiptap/
 │       ├──helpers/
@@ -109,8 +109,8 @@ Each client website fetches only its own content using the API.
 │       │   ├──edit_site/
 │       │   ├──home/
 │       │   ├──layout/
-│       │   ├──posts/
 │       │   ├──post_details/
+│       │   ├──posts/
 │       │   ├──signin/
 │       │   ├──signup/
 │       │   └──site_details/
